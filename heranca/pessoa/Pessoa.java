@@ -1,6 +1,6 @@
 package heranca.pessoa;
 
-public class Pessoa {
+public abstract class Pessoa {
     
     // Atriubutos
     private String nome;
@@ -8,18 +8,18 @@ public class Pessoa {
     private String sexo;
     
     // Construtor
-    public Pessoa(String nome, int idade, String sexo) {
+    Pessoa(String nome, int idade, String sexo) {
         setNome(nome);
         setIdade(idade);
         setSexo(sexo);
     }
 
-    // Metodos publicos
-    public void fazerAniversario() {
+    // Metodos da Classe
+    protected void fazerAniversario() {
         this.idade ++;
     }
 
-    public void apresentar() {
+    protected void apresentar() {
         System.out.printf("\nOla me chamo %s tenho %d anos, sou %s", nome, idade, sexo);
     }
 

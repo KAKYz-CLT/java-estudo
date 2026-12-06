@@ -7,21 +7,22 @@ public class Professor extends Pessoa {
     private float salario;
 
     // Construtor
-    public Professor(String nome, int idade, String sexo, String especialidade, float salario) {
+    Professor(String nome, int idade, String sexo, String especialidade, float salario) {
         super(nome, idade, sexo);
         setEspecialidade(especialidade);
         setSalario(salario);
     }
 
-    // Metodos publicos
+    // Metodos herdados
     @Override
-    public void apresentar() {
+    protected void apresentar() {
         System.out.printf("\nOla me chamo %s tenho %d anos, sou %s professor(a) especialista em %s e recebo R$%.2f",
             getNome(), getIdade(), getSexo(), especialidade, salario
         );
     }
 
-    public void receberAumento(int aumento) {
+    // Metodos da classe
+    void receberAumento(int aumento) {
         if (aumento < 1 ) {
             lancarArgumentoInvalido("Parametro aumento deve ser positivo");
         }

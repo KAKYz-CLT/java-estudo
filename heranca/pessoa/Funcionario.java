@@ -7,22 +7,23 @@ public class Funcionario extends Pessoa {
     private boolean trabalhando;
 
     // Construtor
-    public Funcionario(String nome, int idade, String sexo, String setor) {
+    Funcionario(String nome, int idade, String sexo, String setor) {
         super(nome, idade, sexo);
         setSetor(setor);
         this.trabalhando = true;
     }
 
-    // Metodos publicos
+    // Metodos herdados
     @Override
-    public void apresentar() {
+    protected void apresentar() {
         System.out.printf("\nOla me chamo %s tenho %d anos, sou %s e tabalho no setor %s ",
                 getNome() ,getIdade(), getSexo(), setor + 
                 (trabalhando ? " e estou tabalhando" : " e nao estou trabalhando") 
         );
     }
 
-    public void mudarTrabalho() {
+    // Metodos da classe
+    void mudarTrabalho() {
         this.trabalhando = !this.trabalhando;
     }
 
