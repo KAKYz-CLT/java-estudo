@@ -19,9 +19,8 @@ public abstract class Pessoa {
         this.idade ++;
     }
 
-    protected void apresentar() {
-        System.out.printf("\nOla me chamo %s tenho %d anos, sou %s", nome, idade, sexo);
-    }
+    // Metodo abstrato
+    protected abstract void apresentar();
 
     // Getters
     public String getNome() {
